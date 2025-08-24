@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Hackathon Week</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for easy theme management */
+        :root {
+            --dark-purple: #1a0f2d;
+            --bright-pink: #ff3c9e;
+            --lime-green: #a0ff00;
+            --light-purple: #5d3dff;
+            --white: #ffffff;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* General Body Styles */
+        body {
+            background-color: var(--dark-purple);
+            color: var(--white);
+            font-family: var(--font-family);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Container for content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Header and Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        nav {
+            display: none; /* Hidden on mobile */
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--lime-green);
+        }
+
+        /* Reusable Button Style */
+        .btn {
+            background-color: var(--bright-pink);
+            color: var(--white);
+            padding: 12px 28px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: transform 0.3s, background-color 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #e6378f;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+            padding: 50px 0;
+            gap: 40px;
+        }
+        
+        .hero-text h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin: 0;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .hero-text .highlight-green {
+            color: var(--lime-green);
+            -webkit-text-stroke: 2px var(--lime-green);
+            color: transparent;
+        }
+        
+        .hero-text .highlight-white {
+             -webkit-text-stroke: 2px var(--white);
+            color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin: 20px 0 30px;
+            max-width: 450px;
+        }
+        
+        .hero-illustration {
+            /* === NEW, WORKING HERO IMAGE LINK === */
+            background-image: url('https://indusuni.ac.in/hackathon/assets/img/feature/Avatar%20(3).png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            min-height: 400px;
+        }
+
+        /* Section Title Style */
+        .section-title {
+            text-align: center;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 50px;
+             -webkit-text-stroke: 2px var(--white);
+            color: transparent;
+        }
+
+        /* Speakers Section */
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .speaker-card {
+            text-align: center;
+            background-color: #23143f;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .speaker-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .speaker-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #33215a;
+        }
+
+        .speaker-card h3 {
+            margin: 15px 0 5px;
+            font-size: 22px;
+        }
+
+        .speaker-card p {
+            margin: 0 0 20px;
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        .view-all-btn {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .stat h3 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 0;
+            color: var(--bright-pink);
+        }
+        
+        .stat p {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        
+        /* Prizes Section */
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .main-prize {
+            background-color: var(--light-purple);
+            padding: 40px;
+            text-align: center;
+        }
+        .main-prize h3 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 900;
+        }
+        .main-prize .amount {
+            font-size: 6rem;
+            color: var(--lime-green);
+            font-weight: 900;
+            margin: 10px 0;
+        }
+        
+        .other-prizes {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .prize-item {
+            background-color: var(--light-purple);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .prize-item .amount {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        /* Conference Pass Section */
+        .pass-form {
+            background-color: var(--white);
+            color: #000;
+            padding: 40px;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        .pass-form h3 {
+            margin-top: 0;
+        }
+        .pass-form input[type="text"], .pass-form input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+        }
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .price {
+            font-size: 30px;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid #33215a;
+        }
+        footer .tagline {
+            font-size: 2rem;
+            font-weight: 900;
+        }
+        footer .links {
+            margin-top: 20px;
+        }
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: var(--white);
+        }
+
+        /* Animation for elements scrolling into view */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Desktop and larger screens responsiveness */
+        @media (min-width: 768px) {
+            nav {
+                display: block;
+            }
+
+            .hero {
+                grid-template-columns: 1fr 1fr;
+                text-align: left;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .prizes-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo">Codastra</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Speakers</a>
+            <a href="#">Schedule</a>
+            <a href="#">Stories</a>
+        </nav>
+        <button class="btn">Register Today</button>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <div class="hero-text animate-on-scroll">
+                <h1>META<br><span class="highlight-green">HACKATHON</span><br><span class="highlight-white">WEEK</span></h1>
+                <p>Join our Online Design Hackathon to showcase your creativity, tackle unique challenges, and win incredible prizes!</p>
+                <button class="btn">Register Today</button>
+            </div>
+            <div class="hero-illustration animate-on-scroll">
+                <!-- Illustration background is handled by CSS -->
+            </div>
+        </section>
+
+        <section class="speakers container">
+            <h2 class="section-title animate-on-scroll">OUR SPEAKERS</h2>
+            <div class="speakers-grid">
+                <div class="speaker-card animate-on-scroll">
+                    <!-- === UPDATED SPEAKER IMAGE === -->
+                    <img src="https://indusuni.ac.in/hackathon/assets/img/feature/Avatar%20(3).png" alt="Miracle Korsgaard">
+                    <h3>MIRACLE KORSGAARD</h3>
+                    <p>CEO & COO AT ZONLO</p>
+                </div>
+                <div class="speaker-card animate-on-scroll" style="transition-delay: 100ms;">
+                    <img src="https://indusuni.ac.in/hackathon/assets/img/feature/Avatar%20(3).png" alt="Davis George">
+                    <h3>DAVIS GEORGE</h3>
+                    <p>CO-FOUNDER AT PINO</p>
+                </div>
+                <div class="speaker-card animate-on-scroll" style="transition-delay: 200ms;">
+                    <img src="https://indusuni.ac.in/hackathon/assets/img/feature/Avatar%20(3).png" alt="Ryan Dias">
+                    <h3>RYAN DIAS</h3>
+                    <p>FOUNDER AT PLUN</p>
+                </div>
+                <div class="speaker-card animate-on-scroll" style="transition-delay: 300ms;">
+                    <img src="https://indusuni.ac.in/hackathon/assets/img/feature/Avatar%20(3).png" alt="Kierra Culhane">
+                    <h3>KIERRA CULHANE</h3>
+                    <p>CEO & CO-FOUNDER AT Z</p>
+                </div>
+            </div>
+            <div class="view-all-btn animate-on-scroll">
+                <button class="btn">View All Speakers</button>
+            </div>
+        </section>
+
+        <section class="stats container animate-on-scroll">
+            <div class="stat">
+                <h3>4+</h3>
+                <p>FORMATS</p>
+            </div>
+            <div class="stat">
+                <h3>5+</h3>
+                <p>WORKSHOPS</p>
+            </div>
+            <div class="stat">
+                <h3>20+</h3>
+                <p>SPEAKERS</p>
+            </div>
+            <div class="stat">
+                <h3>16+</h3>
+                <p>TALKS</p>
+            </div>
+        </section>
+
+        <section class="prizes container">
+            <h2 class="section-title animate-on-scroll">PRIZES</h2>
+            <div class="prizes-grid">
+                <div class="main-prize animate-on-scroll">
+                    <h3>METAVERSE VISIONARY</h3>
+                    <p class="amount">$50K</p>
+                    <p>Prepare for the project launch! Outstanding contributors will be rewarded with awards, prizes, and acknowledgment.</p>
+                </div>
+                <div class="other-prizes">
+                    <div class="prize-item animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="amount">$30K</div>
+                        <div>Immersive Interaction</div>
+                    </div>
+                    <div class="prize-item animate-on-scroll" style="transition-delay: 200ms;">
+                        <div class="amount">$10K</div>
+                        <div>Virtual Crowd's Choice</div>
+                    </div>
+                    <div class="prize-item animate-on-scroll" style="transition-delay: 300ms;">
+                        <div class="amount">$10K</div>
+                        <div>Metaverse for Good</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="conference-pass container">
+            <h2 class="section-title animate-on-scroll">CONFERENCE PASSES</h2>
+            <div class="pass-form animate-on-scroll">
+                <h3>3 DAYS CONFERENCE PASS</h3>
+                <p>Full access to the entire 3 day's programming</p>
+                <hr>
+                <input type="text" placeholder="Discount Code">
+                <div class="price-section">
+                    <div class="price">$60</div>
+                    <input type="number" value="1" min="1" style="width: 60px; text-align: center;">
+                </div>
+                <button class="btn" style="width: 100%; margin-top: 20px;">Continue</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="tagline">UNLEASH INNOVATION, CODE YOUR DREAMS!</p>
+            <div class="links">
+                <a href="#">PRIVACY POLICY</a>
+                <a href="#">TERMS & CONDITIONS</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for scroll animations
+        const scrollElements = document.querySelectorAll(".animate-on-scroll");
+
+        const elementInView = (el, dividend = 1) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (
+                elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+            );
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add("is-visible");
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 1.25)) {
+                    displayScrollElement(el);
+                } 
+            });
+        };
+
+        window.addEventListener("scroll", () => {
+            handleScrollAnimation();
+        });
+
+        // Trigger on initial load
+        handleScrollAnimation();
+    </script>
+
+</body>
+</html>
